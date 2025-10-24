@@ -933,7 +933,7 @@
         {
           "name": "createdAt",
           "schema": {
-            "type": "string",
+            "type": "string",_
             "description": "Timestamp of when the journal entry was created.",
             "format": "date-time"
           }
