@@ -11,6 +11,7 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Logo } from '@/components/logo';
+import Link from 'next/link';
 
 function GoogleIconSVG() {
   return (
@@ -113,6 +114,12 @@ export default function SignInPage() {
             <GoogleIconSVG /> 
             <span className="ml-2">Google</span>
           </Button>
+           <div className="mt-4 text-center text-sm">
+            Don't have an account?{' '}
+            <Link href="/sign-up" className="underline">
+              Sign up
+            </Link>
+          </div>
         </CardContent>
       </Card>
     </div>
