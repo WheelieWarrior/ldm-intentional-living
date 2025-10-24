@@ -1216,7 +1216,18 @@
             "format": "date-time"
           }
         }
+      ],
+      "required": [
+        "id",
+        "title",
+        "status",
+        "durationType",
+        "startAt",
+        "endAt",
+        "createdAt",
+        "updatedAt"
       ]
     }
   ]
 }
+    
