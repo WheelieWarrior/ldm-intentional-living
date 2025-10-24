@@ -1,0 +1,1222 @@
+{
+  "entities": [
+    {
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user profile and preferences.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the user."
+          }
+        },
+        {
+          "name": "displayName",
+          "schema": {
+            "type": "string",
+            "description": "The user's display name."
+          }
+        },
+        {
+          "name": "email",
+          "schema": {
+            "type": "string",
+            "description": "The user's email address.",
+            "format": "email"
+          }
+        },
+        {
+          "name": "photoURL",
+          "schema": {
+            "type": "string",
+            "description": "URL of the user's profile picture.",
+            "format": "uri"
+          }
+        },
+        {
+          "name": "tz",
+          "schema": {
+            "type": "string",
+            "description": "The user's timezone."
+          }
+        },
+        {
+          "name": "currency",
+          "schema": {
+            "type": "string",
+            "description": "The user's default currency."
+          }
+        },
+        {
+          "name": "pqe",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if prompt personalization is enabled for the user."
+          }
+        },
+        {
+          "name": "nlRecall",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if natural language recall is enabled for the user."
+          }
+        },
+        {
+          "name": "reviewTimes",
+          "schema": {
+            "type": "array",
+            "description": "Array of review times (daily, weekly, monthly).",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "notifications",
+          "schema": {
+            "type": "array",
+            "description": "Array of notification preferences (push/email toggles).",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the user profile was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the user profile was last updated.",
+            "format": "date-time"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "displayName",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "title": "LifeArea",
+      "type": "object",
+      "description": "Represents a life area, such as career, health, or relationships.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the life area."
+          }
+        },
+        {
+          "name": "title",
+          "schema": {
+            "type": "string",
+            "description": "Title of the life area."
+          }
+        },
+        {
+          "name": "description",
+          "schema": {
+            "type": "string",
+            "description": "Description of the life area."
+          }
+        },
+        {
+          "name": "vision",
+          "schema": {
+            "type": "string",
+            "description": "Vision statement for the life area."
+          }
+        },
+        {
+          "name": "principles",
+          "schema": {
+            "type": "array",
+            "description": "Array of guiding principles for the life area.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "parentAreaId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to the parent LifeArea. (Relationship: LifeArea 1:N LifeArea)"
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the life area (active, archived, hidden)."
+          }
+        },
+        {
+          "name": "journalCadence",
+          "schema": {
+            "type": "string",
+            "description": "Cadence for journaling about the life area (off, daily, weekly, monthly, custom)."
+          }
+        },
+        {
+          "name": "customCadenceRule",
+          "schema": {
+            "type": "string",
+            "description": "Custom cadence rule for journaling (RRULE)."
+          }
+        },
+        {
+          "name": "isFocus",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if the life area is a focus area."
+          }
+        },
+        {
+          "name": "isActive",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if the life area is active."
+          }
+        },
+        {
+          "name": "kpis",
+          "schema": {
+            "type": "array",
+            "description": "Array of KPIs for the life area.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "timeSpent7d",
+          "schema": {
+            "type": "number",
+            "description": "Time spent on the life area in the last 7 days."
+          }
+        },
+        {
+          "name": "entriesCount30d",
+          "schema": {
+            "type": "number",
+            "description": "Number of journal entries for the life area in the last 30 days."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the life area was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the life area was last updated.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "archivedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the life area was archived.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N LifeArea)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "title",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "title": "Goal",
+      "type": "object",
+      "description": "Represents a goal or objective.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the goal."
+          }
+        },
+        {
+          "name": "title",
+          "schema": {
+            "type": "string",
+            "description": "Title of the goal."
+          }
+        },
+        {
+          "name": "description",
+          "schema": {
+            "type": "string",
+            "description": "Description of the goal."
+          }
+        },
+        {
+          "name": "type",
+          "schema": {
+            "type": "string",
+            "description": "Type of the goal (project, microProject, goal, microGoal)."
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the goal (planned, active, paused, completed, archived, dropped)."
+          }
+        },
+        {
+          "name": "lifeAreaId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to LifeArea. (Relationship: LifeArea 1:N Goal)"
+          }
+        },
+        {
+          "name": "parentGoalId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to Goal. (Relationship: Goal 1:N Goal)"
+          }
+        },
+        {
+          "name": "priority",
+          "schema": {
+            "type": "number",
+            "description": "Priority of the goal (0-100)."
+          }
+        },
+        {
+          "name": "startAt",
+          "schema": {
+            "type": "string",
+            "description": "Start date of the goal.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "targetAt",
+          "schema": {
+            "type": "string",
+            "description": "Target date of the goal.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "progress",
+          "schema": {
+            "type": "number",
+            "description": "Progress of the goal (0-100)."
+          }
+        },
+        {
+          "name": "progressMethod",
+          "schema": {
+            "type": "string",
+            "description": "Method for tracking progress (auto, manual)."
+          }
+        },
+        {
+          "name": "isObjective",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if the goal is an objective."
+          }
+        },
+        {
+          "name": "objectiveCadence",
+          "schema": {
+            "type": "string",
+            "description": "Cadence for the objective (daily, weekly, monthly, sixMonthly)."
+          }
+        },
+        {
+          "name": "tags",
+          "schema": {
+            "type": "array",
+            "description": "Array of tags associated with the goal.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the goal was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the goal was last updated.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "completedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the goal was completed.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "lastTouchedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the goal was last touched.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "isArchived",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if the goal is archived."
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N Goal)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "title",
+        "type",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "title": "Task",
+      "type": "object",
+      "description": "Represents a task or action item.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the task."
+          }
+        },
+        {
+          "name": "title",
+          "schema": {
+            "type": "string",
+            "description": "Title of the task."
+          }
+        },
+        {
+          "name": "description",
+          "schema": {
+            "type": "string",
+            "description": "Description of the task."
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the task (backlog, scheduled, today, inProgress, blocked, done, archived, irrelevant)."
+          }
+        },
+        {
+          "name": "importance",
+          "schema": {
+            "type": "number",
+            "description": "Importance of the task (0-100) in Eisenhower Matrix."
+          }
+        },
+        {
+          "name": "urgency",
+          "schema": {
+            "type": "number",
+            "description": "Urgency of the task (0-100) in Eisenhower Matrix."
+          }
+        },
+        {
+          "name": "progress",
+          "schema": {
+            "type": "number",
+            "description": "Progress of the task (0-100)."
+          }
+        },
+        {
+          "name": "scheduledFor",
+          "schema": {
+            "type": "string",
+            "description": "Date and time the task is scheduled for.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "dueAt",
+          "schema": {
+            "type": "string",
+            "description": "Date and time the task is due.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "startAt",
+          "schema": {
+            "type": "string",
+            "description": "Date and time the task started.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "estimateMins",
+          "schema": {
+            "type": "number",
+            "description": "Estimated time to complete the task in minutes."
+          }
+        },
+        {
+          "name": "goalId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to Goal. (Relationship: Goal 1:N Task)"
+          }
+        },
+        {
+          "name": "lifeAreaId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to LifeArea. (Relationship: LifeArea 1:N Task)"
+          }
+        },
+        {
+          "name": "objectiveCandidate",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if the task is a candidate for being an objective."
+          }
+        },
+        {
+          "name": "blockedReason",
+          "schema": {
+            "type": "string",
+            "description": "Reason the task is blocked."
+          }
+        },
+        {
+          "name": "lastProgressSource",
+          "schema": {
+            "type": "string",
+            "description": "Source of the last progress update (manual, subtask, review)."
+          }
+        },
+        {
+          "name": "lastProgressAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of the last progress update.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "lastTouchedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the task was last touched.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the task was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the task was last updated.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "completedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the task was completed.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "isArchived",
+          "schema": {
+            "type": "boolean",
+            "description": "Indicates if the task is archived."
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N Task)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "title",
+        "status",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "title": "Objective",
+      "type": "object",
+      "description": "Represents an objective.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the objective."
+          }
+        },
+        {
+          "name": "title",
+          "schema": {
+            "type": "string",
+            "description": "Title of the objective."
+          }
+        },
+        {
+          "name": "cadence",
+          "schema": {
+            "type": "string",
+            "description": "Cadence of the objective (daily, weekly, monthly, sixMonthly)."
+          }
+        },
+        {
+          "name": "lifeAreaId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to LifeArea. (Relationship: LifeArea 1:N Objective)"
+          }
+        },
+        {
+          "name": "goalId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to Goal. (Relationship: Goal 1:N Objective)"
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the objective (active, paused, retired)."
+          }
+        },
+        {
+          "name": "notes",
+          "schema": {
+            "type": "string",
+            "description": "Notes about the objective."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the objective was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the objective was last updated.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N Objective)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "title",
+        "cadence",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "title": "ObjectiveCheck",
+      "type": "object",
+      "description": "Represents a check for an objective.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the objective check."
+          }
+        },
+        {
+          "name": "objectiveId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to Objective. (Relationship: Objective 1:N ObjectiveCheck)"
+          }
+        },
+        {
+          "name": "date",
+          "schema": {
+            "type": "string",
+            "description": "Date of the objective check.",
+            "format": "date"
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the objective check (completed, skipped, na)."
+          }
+        },
+        {
+          "name": "note",
+          "schema": {
+            "type": "string",
+            "description": "Note about the objective check."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the objective check was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N ObjectiveCheck)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "objectiveId",
+        "date",
+        "status",
+        "userId",
+        "createdAt"
+      ]
+    },
+    {
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a review session.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the review."
+          }
+        },
+        {
+          "name": "type",
+          "schema": {
+            "type": "string",
+            "description": "Type of review (daily, weekly, monthly, sixMonthly)."
+          }
+        },
+        {
+          "name": "date",
+          "schema": {
+            "type": "string",
+            "description": "Date of the review session.",
+            "format": "date"
+          }
+        },
+        {
+          "name": "startedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the review started.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "submittedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the review was submitted.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the review (open, submitted, missed)."
+          }
+        },
+        {
+          "name": "promptCountServed",
+          "schema": {
+            "type": "number",
+            "description": "Number of prompts served during the review."
+          }
+        },
+        {
+          "name": "summary",
+          "schema": {
+            "type": "string",
+            "description": "Short summary of the review."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the review was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the review was last updated.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N Review)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "type",
+        "date",
+        "status",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    {
+      "title": "JournalEntry",
+      "type": "object",
+      "description": "Represents a journal entry.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the journal entry."
+          }
+        },
+        {
+          "name": "scope",
+          "schema": {
+            "type": "string",
+            "description": "Scope of the journal entry (general, lifeArea)."
+          }
+        },
+        {
+          "name": "lifeAreaId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to LifeArea. (Relationship: LifeArea 1:N JournalEntry)"
+          }
+        },
+        {
+          "name": "content",
+          "schema": {
+            "type": "string",
+            "description": "Content of the journal entry."
+          }
+        },
+        {
+          "name": "taskIds",
+          "schema": {
+            "type": "array",
+            "description": "References to Tasks. (Relationship: Task N:N JournalEntry)",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "goalIds",
+          "schema": {
+            "type": "array",
+            "description": "References to Goals. (Relationship: Goal N:N JournalEntry)",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "mood",
+          "schema": {
+            "type": "number",
+            "description": "Mood associated with the journal entry (1-5)."
+          }
+        },
+        {
+          "name": "source",
+          "schema": {
+            "type": "string",
+            "description": "Source of the journal entry (reviewId)."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the journal entry was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "reviewId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to Review. (Relationship: Review 1:N JournalEntry)"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N JournalEntry)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "scope",
+        "content",
+        "userId",
+        "createdAt"
+      ]
+    },
+    {
+      "title": "PromptsServed",
+      "type": "object",
+      "description": "Represents a prompt that was served to the user.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the prompt."
+          }
+        },
+        {
+          "name": "reviewId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to Review. (Relationship: Review 1:N PromptsServed)"
+          }
+        },
+        {
+          "name": "type",
+          "schema": {
+            "type": "string",
+            "description": "Type of prompt (general, lifeArea, meta)."
+          }
+        },
+        {
+          "name": "text",
+          "schema": {
+            "type": "string",
+            "description": "Text of the prompt."
+          }
+        },
+        {
+          "name": "inputsDigest",
+          "schema": {
+            "type": "string",
+            "description": "Hash of seed data for the prompt."
+          }
+        },
+        {
+          "name": "model",
+          "schema": {
+            "type": "string",
+            "description": "AI model used to generate the prompt (gemini-...)."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the prompt was served.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N PromptsServed)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "reviewId",
+        "type",
+        "text",
+        "userId",
+        "createdAt"
+      ]
+    },
+    {
+      "title": "Report",
+      "type": "object",
+      "description": "Represents a report generated from a review.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the report."
+          }
+        },
+        {
+          "name": "reviewType",
+          "schema": {
+            "type": "string",
+            "description": "Type of review the report is for (daily, weekly, monthly, sixMonthly)."
+          }
+        },
+        {
+          "name": "date",
+          "schema": {
+            "type": "string",
+            "description": "Date of the review the report is for.",
+            "format": "date"
+          }
+        },
+        {
+          "name": "storagePath",
+          "schema": {
+            "type": "string",
+            "description": "Path to the PDF report in storage."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the report was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "userId",
+          "schema": {
+            "type": "string",
+            "description": "Reference to User. (Relationship: User 1:N Report)"
+          }
+        }
+      ],
+      "required": [
+        "id",
+        "reviewType",
+        "date",
+        "storagePath",
+        "userId",
+        "createdAt"
+      ]
+    },
+    {
+      "title": "Mode",
+      "type": "object",
+      "description": "Represents a mode of operation, with associated mindsets, attitudes, and life areas.",
+      "properties": [
+        {
+          "name": "id",
+          "schema": {
+            "type": "string",
+            "description": "Unique identifier for the mode."
+          }
+        },
+        {
+          "name": "title",
+          "schema": {
+            "type": "string",
+            "description": "Title of the mode."
+          }
+        },
+        {
+          "name": "description",
+          "schema": {
+            "type": "string",
+            "description": "Description of the mode."
+          }
+        },
+        {
+          "name": "status",
+          "schema": {
+            "type": "string",
+            "description": "Status of the mode (planned, active, archived, completed)."
+          }
+        },
+        {
+          "name": "durationType",
+          "schema": {
+            "type": "string",
+            "description": "Duration type of the mode (weekly, monthly, custom)."
+          }
+        },
+        {
+          "name": "startAt",
+          "schema": {
+            "type": "string",
+            "description": "Start date of the mode.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "endAt",
+          "schema": {
+            "type": "string",
+            "description": "End date of the mode.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "lifeAreaIds",
+          "schema": {
+            "type": "array",
+            "description": "References to LifeAreas. (Relationship: LifeArea N:N Mode)",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "mindsetIds",
+          "schema": {
+            "type": "array",
+            "description": "References to Mindsets. (Relationship: Mindset N:N Mode)",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "attitudeIds",
+          "schema": {
+            "type": "array",
+            "description": "References to Attitudes. (Relationship: Attitude N:N Mode)",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "name": "tone",
+          "schema": {
+            "type": "string",
+            "description": "Tone of the mode (coaching, reflective, disciplined, creative, balanced)."
+          }
+        },
+        {
+          "name": "colorCode",
+          "schema": {
+            "type": "string",
+            "description": "Color code associated with the mode."
+          }
+        },
+        {
+          "name": "createdAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the mode was created.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updatedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the mode was last updated.",
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "completedAt",
+          "schema": {
+            "type": "string",
+            "description": "Timestamp of when the mode was completed.",
+            "format": "date-time"
+          }
+        }
+      ]
+    }
+  ]
+}
